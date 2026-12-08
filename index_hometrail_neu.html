@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Hometrail Bikepark Riegelsberg – Built by Riders.">
+  <title>Hometrail Bikepark Riegelsberg</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700;1,800;1,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --orange: #ff5908;
+      --orange2: #e94b00;
+      --black: #080808;
+      --panel: #151515;
+      --line: #454545;
+      --white: #f5f5f5;
+      --muted: #c5c5c5;
+      --display: "Barlow Condensed", Impact, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 68px; }
+    body {
+      color: var(--white);
+      background:
+        radial-gradient(ellipse at 50% 25%, rgba(255,89,8,.055), transparent 42%),
+        repeating-linear-gradient(135deg, #090909 0, #090909 3px, #0d0d0d 3px, #0d0d0d 6px);
+      font-family: Inter, Arial, sans-serif;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 44px)); margin: 0 auto; }
+
+    /* Navigation */
+    .topbar {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 10;
+      background: rgba(5,5,5,.82);
+      border-bottom: 1px solid rgba(255,255,255,.2);
+      backdrop-filter: blur(9px);
+    }
+    .nav { min-height: 50px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .brand {
+      color: var(--orange);
+      font: italic 900 34px/.95 var(--display);
+      letter-spacing: .2px;
+      text-decoration: none;
+    }
+    .navlinks { list-style:none; display:flex; align-items:center; gap:35px; }
+    .navlinks a {
+      color:#eee; text-decoration:none; font:700 15px var(--display);
+      transition:color .2s; padding:15px 2px 12px; display:block;
+    }
+    .navlinks a:hover, .navlinks a.active { color:var(--orange); border-bottom:2px solid var(--orange); }
+
+    /* Hero */
+    .hero {
+      min-height: 410px;
+      position:relative;
+      display:flex;
+      align-items:center;
+      isolation:isolate;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.91) 0%, rgba(0,0,0,.76) 42%, rgba(0,0,0,.05) 100%),
+        linear-gradient(0deg, rgba(0,0,0,.28), transparent 45%),
+        url("https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=2000&q=88") center 48%/cover;
+      border-bottom: 5px solid var(--orange);
+    }
+    .hero::after {
+      content:""; position:absolute; z-index:2; height:18px; bottom:-10px; left:0; right:0;
+      background:var(--orange);
+      clip-path:polygon(0 40%,3% 70%,7% 25%,11% 65%,16% 28%,20% 67%,25% 35%,30% 70%,35% 25%,40% 67%,45% 28%,50% 65%,56% 30%,61% 70%,66% 25%,72% 66%,77% 30%,82% 67%,87% 25%,92% 70%,96% 32%,100% 60%,100% 100%,0 100%);
+    }
+    .hero-content { padding:75px 0 60px; max-width:620px; }
+    .hero h1 {
+      font: italic 900 clamp(65px, 9.5vw, 112px)/.77 var(--display);
+      letter-spacing:-1.6px;
+      text-transform:uppercase;
+      text-shadow:0 5px 25px rgba(0,0,0,.65);
+    }
+    .hero h1 span { display:block; color:var(--orange); margin-top:11px; }
+    .tagline {
+      margin:20px 0 22px; color:#f2f2f2;
+      font:italic 700 clamp(16px,2.4vw,25px) var(--display);
+      letter-spacing:5px;
+    }
+    .button {
+      display:inline-block; background:var(--orange); color:#101010;
+      padding:10px 24px; border-radius:4px; text-decoration:none;
+      font-weight:800; font-size:14px; transform:skew(-5deg);
+      box-shadow:0 6px 22px rgba(255,89,8,.2); transition:.2s;
+    }
+    .button:hover { background:#ff7838; transform:skew(-5deg) translateY(-2px); }
+
+    /* Shared sections */
+    section { padding:27px 0; }
+    .section-title {
+      display:flex; align-items:center; justify-content:center; gap:17px;
+      text-align:center; margin:0 auto 16px;
+      font:italic 900 clamp(34px,4.2vw,45px)/1 var(--display);
+    }
+    .section-title::before, .section-title::after {
+      content:""; height:1px; flex:1; max-width:285px;
+      background:linear-gradient(90deg,transparent,var(--orange));
+    }
+    .section-title::after { background:linear-gradient(90deg,var(--orange),transparent); }
+    .section-title span { color:var(--orange); }
+
+    /* Team */
+    .team-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+    .team-card {
+      min-height:107px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+      padding:12px 8px; text-align:center;
+      background:linear-gradient(145deg,#191919,#101010);
+      border:1px solid #555; border-radius:6px;
+      box-shadow:inset 0 1px rgba(255,255,255,.04),0 7px 18px rgba(0,0,0,.22);
+    }
+    .team-icon { font-size:36px; line-height:1; margin-bottom:5px; color:#f5f5f5; }
+    .team-card h3 { font:800 21px/1.1 var(--display); }
+    .team-card p { color:#ddd; font-size:12px; }
+
+    /* Trails */
+    .trails { padding-top:20px; padding-bottom:30px; }
+    .trail-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:13px; }
+    .trail-card {
+      overflow:hidden; background:linear-gradient(160deg,#191919,#101010);
+      border:1px solid #555; border-radius:7px;
+      box-shadow:0 7px 20px rgba(0,0,0,.28);
+    }
+    .trail-heading { display:flex; align-items:center; justify-content:space-between; gap:7px; padding:9px 10px 7px; min-height:37px; }
+    .trail-heading h3 { font:italic 800 19px/1.05 var(--display); }
+    .level { flex:none; border-radius:20px; padding:3px 9px; font:700 10px Inter,sans-serif; }
+    .red { background:#e51d2a; color:white; }
+    .black { background:#080808; border:1px solid #777; color:white; }
+    .build { background:var(--orange); color:#111; }
+    .trail-photo {
+      display:block; width:calc(100% - 16px); height:91px; margin:0 8px;
+      border-radius:2px; object-fit:cover; background:#242424;
+    }
+    .trail-copy { min-height:47px; padding:6px 10px 4px; color:#eee; font-size:12px; line-height:1.42; }
+    .video-slot {
+      margin:2px 8px 8px; min-height:48px; border:1px solid #454545; border-radius:7px;
+      background:linear-gradient(110deg,#171717,#242424);
+      display:flex; align-items:center; justify-content:center; gap:17px;
+      color:#ddd; text-align:left; font-size:10px; line-height:1.3; padding:6px;
+    }
+    .play { color:#eee; font-size:19px; }
+
+    /* FOX cooperation */
+    .fox-section {
+      padding:22px 0;
+      background:
+        linear-gradient(90deg,rgba(0,0,0,.96) 0%,rgba(0,0,0,.84) 50%,rgba(0,0,0,.35) 100%),
+        url("https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=1800&q=85") center 52%/cover;
+      border-top:1px solid #393939;
+      border-bottom:1px solid #393939;
+    }
+    .fox-layout { display:grid; grid-template-columns:.9fr 2fr; align-items:center; gap:28px; }
+    .fox-brand {
+      min-height:90px; display:flex; align-items:center; justify-content:center; gap:12px;
+      color:var(--orange); font:italic 900 clamp(48px,7vw,80px)/.9 var(--display);
+      border-right:2px solid var(--orange); padding-right:25px;
+    }
+    .fox-brand .fox-icon { font-size:64px; line-height:1; }
+    .fox-copy .eyebrow { color:var(--orange); font:italic 800 17px var(--display); }
+    .fox-copy h2 { font:italic 900 clamp(38px,5vw,55px)/.94 var(--display); margin:1px 0 8px; }
+    .fox-copy h2 span { color:var(--orange); }
+    .fox-copy p { color:#eee; font-size:13px; max-width:620px; }
+    .fox-copy .details { margin-top:5px; color:#cfcfcf; font-size:12px; }
+
+    /* Opening */
+    .opening {
+      text-align:center; padding:26px 15px 28px;
+      background:
+        linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.62)),
+        url("https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1800&q=85") center 53%/cover;
+      border-bottom:3px solid var(--orange);
+    }
+    .opening h2 { font:italic 900 clamp(39px,5vw,55px)/1 var(--display); }
+    .opening h2 span { color:var(--orange); }
+    .opening p { margin:5px auto 0; color:#f0f0f0; font-size:14px; }
+
+    footer { padding:15px 0; color:#bbb; background:#080808; font-size:11px; }
+    .footer-inner { display:flex; justify-content:space-between; gap:15px; }
+
+    @media (max-width:850px) {
+      .trail-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .hero { min-height:390px; background-position:58% center; }
+    }
+    @media (max-width:560px) {
+      .wrap { width:calc(100% - 28px); }
+      .nav { min-height:49px; }
+      .brand { font-size:27px; }
+      .navlinks { gap:13px; }
+      .navlinks a { font-size:13px; padding:15px 0 12px; }
+      .hero { min-height:365px; background-position:62% center; }
+      .hero-content { padding:80px 0 52px; }
+      .hero h1 { font-size:clamp(57px,14vw,76px); }
+      .tagline { letter-spacing:2px; }
+      section { padding:23px 0; }
+      .team-grid { grid-template-columns:repeat(2,1fr); gap:9px; }
+      .trail-grid { gap:9px; }
+      .trail-heading { align-items:flex-start; flex-direction:column; }
+      .trail-heading h3 { min-height:21px; }
+      .trail-photo { height:92px; }
+      .trail-copy { min-height:62px; }
+      .fox-layout { grid-template-columns:1fr; gap:12px; text-align:center; }
+      .fox-brand { min-height:60px; border-right:0; border-bottom:2px solid var(--orange); padding:0 0 12px; }
+      .fox-brand .fox-icon { font-size:49px; }
+      .fox-copy .eyebrow { font-size:15px; }
+      .fox-copy p { margin:0 auto; }
+      .footer-inner { flex-direction:column; text-align:center; gap:4px; }
+    }
+    @media (max-width:370px) {
+      .navlinks { gap:8px; }
+      .navlinks a { font-size:11px; }
+      .trail-grid { grid-template-columns:1fr; }
+      .trail-heading { flex-direction:row; align-items:center; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Hauptnavigation">
+      <a class="brand" href="#start">HOMETRAIL</a>
+      <ul class="navlinks">
+        <li><a href="#team">Team</a></li>
+        <li><a href="#trails">Strecken</a></li>
+        <li><a href="#fox">Fox</a></li>
+        <li><a href="#opening">Eröffnung</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="start">
+      <div class="wrap">
+        <div class="hero-content">
+          <h1>HOMETRAIL<span>BIKEPARK</span></h1>
+          <p class="tagline">Riegelsberg · Built by Riders</p>
+          <a class="button" href="#trails">Strecken ansehen&nbsp; →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="team">
+      <div class="wrap">
+        <h2 class="section-title">Das <span>Team</span></h2>
+        <div class="team-grid">
+          <article class="team-card"><div class="team-icon">⛰</div><h3>Jonas</h3><p>Organisation &amp; Vision</p></article>
+          <article class="team-card"><div class="team-icon">♛</div><h3>Mayson</h3><p>maymay MTB</p></article>
+          <article class="team-card"><div class="team-icon">⚒</div><h3>Joshua</h3><p>Build Crew</p></article>
+          <article class="team-card"><div class="team-icon">⛑</div><h3>Vico</h3><p>Build Crew</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="trails" id="trails">
+      <div class="wrap">
+        <h2 class="section-title">Die <span>Strecken</span></h2>
+        <div class="trail-grid">
+          <article class="trail-card">
+            <div class="trail-heading"><h3>Kuhlenjump</h3><span class="level red">Rot</span></div>
+            <img class="trail-photo" src="https://images.unsplash.com/photo-1544191696-15693072a3a2?auto=format&fit=crop&w=800&q=85" alt="Mountainbike-Trail im Wald">
+            <p class="trail-copy">Sprung durch eine Kuhle, Metallelement und kleiner Sprung.</p>
+            <div class="video-slot"><span class="play">▶</span><span>Hier kommt das Video rein<br>(YouTube-Link einfügen)</span></div>
+          </article>
+          <article class="trail-card">
+            <div class="trail-heading"><h3>Blick auf das Monster</h3><span class="level black">Schwarz</span></div>
+            <img class="trail-photo" src="https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=800&q=85" alt="Mountainbike in der Natur">
+            <p class="trail-copy">Lange Strecke mit großem Sprung und Kicker.</p>
+            <div class="video-slot"><span class="play">▶</span><span>Hier kommt das Video rein<br>(YouTube-Link einfügen)</span></div>
+          </article>
+          <article class="trail-card">
+            <div class="trail-heading"><h3>Über den Weg &amp; über die Kuhle</h3><span class="level black">Schwarz · Extrem</span></div>
+            <img class="trail-photo" src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=800&q=85" alt="Waldweg mit Naturhindernissen">
+            <p class="trail-copy">Extrem-Line. Sehr anspruchsvoll.</p>
+            <div class="video-slot"><span class="play">▶</span><span>Hier kommt das Video rein<br>(YouTube-Link einfügen)</span></div>
+          </article>
+          <article class="trail-card">
+            <div class="trail-heading"><h3>Roadgap + mehr</h3><span class="level build">Im Bau</span></div>
+            <img class="trail-photo" src="https://images.unsplash.com/photo-1571068316344-75bc76f77890?auto=format&fit=crop&w=800&q=85" alt="Mountainbike-Strecke">
+            <p class="trail-copy">Roadgap und weitere Features sind gerade im Bau.</p>
+            <div class="video-slot"><span class="play">▶</span><span>Hier kommt später Video rein</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="fox-section" id="fox">
+      <div class="wrap fox-layout">
+        <div class="fox-brand"><span class="fox-icon">✦</span><span>FOX</span></div>
+        <div class="fox-copy">
+          <div class="eyebrow">KOOPERATION GESUCHT</div>
+          <h2>Wir möchten mit <span>FOX</span> zusammenarbeiten</h2>
+          <p>Der Hometrail Bikepark Riegelsberg möchte eine Kooperation mit FOX eingehen. Wir sind ein kleines, engagiertes Team und bauen unseren Bikepark mit viel Eigeninitiative und Begeisterung für den Mountainbike-Sport auf.</p>
+          <p class="details">Wir würden uns über einen Austausch und eine mögliche Zusammenarbeit freuen – zum Beispiel in Form von Unterstützung bei Ausrüstung oder Streckenprojekten, fachlichem Know-how oder einer gemeinsamen Präsentation unserer Projekte. Welche Form der Kooperation möglich ist, möchten wir gerne gemeinsam besprechen.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="opening" id="opening">
+      <div class="wrap">
+        <h2>Bald ist es <span>soweit</span></h2>
+        <p>Der Hometrail Bikepark Riegelsberg öffnet bald.<br>Bleibt dran für den genauen Termin und das Opening.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <p>© 2026 Hometrail Bikepark Riegelsberg · Built by Riders</p>
+      <p>Jonas · Mayson · Joshua · Vico</p>
+    </div>
+  </footer>
+</body>
+</html>
